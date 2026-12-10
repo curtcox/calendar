@@ -37,7 +37,9 @@ test('convert replaces the source, reports losses and can be undone', async ({ p
   // The replacement is one edit in the textarea's undo history.
   if (!test.info().project.use.isMobile) {
     await focusSource(page);
-    await page.keyboard.press(process.platform === 'darwin' ? 'Meta+z' : 'Control+z');
+    // Ace picks Mac or PC shortcuts from the user agent, not the host system.
+    const mac = await page.evaluate(() => globalThis.ace?.require('ace/lib/useragent').isMac ?? navigator.platform.startsWith('Mac'));
+    await page.keyboard.press(mac ? 'Meta+z' : 'Control+z');
     await expect.poll(() => getSource(page)).toBe(before);
     await expect(page.locator('#calendar-view')).toHaveAttribute('data-format', 'markwhen');
   }

@@ -123,3 +123,9 @@ main { padding: 0 max(12px, env(safe-area-inset-left)) 12px max(12px, env(safe-a
 /* AI proposal preview */
 .cal-proposal { max-height: 18rem; overflow: auto; border: 1px solid var(--cal-line); border-radius: 8px; padding: 6px 10px; margin: 8px 0; }
 .cal-proposal-summary { margin: 0 0 6px; font-weight: 600; }
+/* Narrow screens: the workspace tabs share the width and may shrink below their text
+   (wider system fonts, e.g. on Linux, would otherwise push "Split" off the screen). */
+@media (max-width: 480px) {
+  .fk-tabs { padding-inline: 0; gap: 4px; }
+  .fk-tabs button { min-width: 0; padding-inline: 4px; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
