@@ -1,0 +1,121 @@
+{
+ "remind": "06.03.09",
+ "window": [
+  "2027-03-01",
+  "2027-04-12"
+ ],
+ "entries": [
+  {
+   "date": "2027-03-01",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Weekend chores on Monday"
+  },
+  {
+   "date": "2027-03-06",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Not moved after POP"
+  },
+  {
+   "date": "2027-03-08",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Weekend chores on Monday"
+  },
+  {
+   "date": "2027-03-12",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Before the weekend"
+  },
+  {
+   "date": "2027-03-15",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "After the weekend"
+  },
+  {
+   "date": "2027-03-15",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Weekend chores on Monday"
+  },
+  {
+   "date": "2027-03-16",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Moved before the 17th"
+  },
+  {
+   "date": "2027-03-18",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Moved after the 17th"
+  },
+  {
+   "date": "2027-03-22",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Weekend chores on Monday"
+  },
+  {
+   "date": "2027-03-25",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Past omits"
+  },
+  {
+   "date": "2027-03-26",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Three working days before April"
+  },
+  {
+   "date": "2027-03-29",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Three days before April"
+  },
+  {
+   "date": "2027-04-01",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Weekend chores on Monday"
+  },
+  {
+   "date": "2027-04-05",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Weekend chores on Monday"
+  }
+ ]
+}

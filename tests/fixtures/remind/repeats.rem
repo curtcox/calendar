@@ -1,0 +1,7 @@
+# Repeats, UNTIL, THROUGH and FROM.
+REM 2027-03-05 *7 UNTIL 2027-03-26 MSG Weekly until the 26th
+REM 1 Mar 2027 *14 MSG Every two weeks
+REM 2027-03-10 THROUGH 2027-03-12 MSG Conference
+REM Mon FROM 2027-03-15 UNTIL 2027-04-05 MSG Mondays for a while
+REM 2027-02-20 *10 MSG Started in February
+REM Tue *2 MSG Not fully specified

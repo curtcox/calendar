@@ -1,0 +1,129 @@
+{
+ "remind": "06.03.09",
+ "window": [
+  "2027-03-01",
+  "2027-04-12"
+ ],
+ "entries": [
+  {
+   "date": "2027-03-02",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Call Sam about 6 things"
+  },
+  {
+   "date": "2027-03-03",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Calendar text"
+  },
+  {
+   "date": "2027-03-04",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Percent % and today and line two"
+  },
+  {
+   "date": "2027-03-05",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "On Friday, March 5th 2027 (03/05)"
+  },
+  {
+   "date": "2027-03-08",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "845",
+   "body": "Meeting at 2:05pm or at 14:05"
+  },
+  {
+   "date": "2027-03-09",
+   "special": "*",
+   "tags": "*",
+   "duration": "90",
+   "time": "570",
+   "body": "Workshop"
+  },
+  {
+   "date": "2027-03-10",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "1140",
+   "body": "Evening"
+  },
+  {
+   "date": "2027-03-11",
+   "special": "*",
+   "tags": "*",
+   "duration": "1500",
+   "time": "1140",
+   "body": "Overnight trip"
+  },
+  {
+   "date": "2027-03-12",
+   "special": "COLOR",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "255 0 0 Red reminder"
+  },
+  {
+   "date": "2027-03-12",
+   "special": "*",
+   "tags": "*",
+   "duration": "1200",
+   "time": "0",
+   "body": "Overnight trip"
+  },
+  {
+   "date": "2027-03-15",
+   "special": "*",
+   "tags": "work,urgent",
+   "duration": "*",
+   "time": "*",
+   "body": "Tagged"
+  },
+  {
+   "date": "2027-03-16",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "With info"
+  },
+  {
+   "date": "2027-03-18",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Inside a true IF"
+  },
+  {
+   "date": "2027-03-23",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Continued line"
+  },
+  {
+   "date": "2027-03-26",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Flags are ignored"
+  }
+ ]
+}

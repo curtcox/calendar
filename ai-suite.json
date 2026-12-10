@@ -1,0 +1,325 @@
+{
+  "format": "fragment-kit-eval-suite",
+  "version": 1,
+  "app": "calendar",
+  "cases": [
+    {
+      "id": "markwhen-add-event",
+      "kind": "change",
+      "base": {
+        "src": "---\ntitle: March\n---\n2027-03-02 7pm: Choir #home\n2027-03-12/2027-03-14: Cabin weekend\n",
+        "calendar": {
+          "format": "markwhen",
+          "layout": "month",
+          "anchor": "2027-03",
+          "weekStart": 1
+        }
+      },
+      "request": "Add a dentist appointment on 18 March 2027 at 2pm.",
+      "checks": [
+        {
+          "type": "site",
+          "name": "parses"
+        },
+        {
+          "type": "site",
+          "name": "sameFormat"
+        },
+        {
+          "type": "site",
+          "name": "occurs",
+          "expected": {
+            "day": "2027-03-18",
+            "title": "dentist"
+          }
+        },
+        {
+          "type": "site",
+          "name": "keepsOthers"
+        },
+        {
+          "type": "maxChangedRatio",
+          "ratio": 0.6
+        }
+      ],
+      "reference": {
+        "good": {
+          "src": "---\ntitle: March\n---\n2027-03-02 7pm: Choir #home\n2027-03-12/2027-03-14: Cabin weekend\n2027-03-18 2pm: Dentist\n",
+          "calendar": {
+            "format": "markwhen",
+            "layout": "month",
+            "anchor": "2027-03",
+            "weekStart": 1
+          }
+        },
+        "bad": {
+          "src": "---\ntitle: March\n---\n2027-03-02 7pm: Choir #home\n2027-03-12/2027-03-14: Cabin weekend\n2027-03-19 2pm: Dentist\n",
+          "calendar": {
+            "format": "markwhen",
+            "layout": "month",
+            "anchor": "2027-03",
+            "weekStart": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "remind-move-rent",
+      "kind": "change",
+      "base": {
+        "src": "# Household\nREM Mon AT 19:00 MSG Take out the bins\nREM 1 MSG Rent due\n",
+        "calendar": {
+          "format": "remind",
+          "layout": "month",
+          "anchor": "2027-03",
+          "weekStart": 1
+        }
+      },
+      "request": "Rent is due on the 3rd of each month now, not the 1st.",
+      "checks": [
+        {
+          "type": "site",
+          "name": "parses"
+        },
+        {
+          "type": "site",
+          "name": "sameFormat"
+        },
+        {
+          "type": "site",
+          "name": "occurs",
+          "expected": {
+            "day": "2027-03-03",
+            "title": "rent"
+          }
+        },
+        {
+          "type": "site",
+          "name": "occurs",
+          "expected": {
+            "day": "2027-03-01",
+            "title": "rent",
+            "absent": true
+          }
+        },
+        {
+          "type": "site",
+          "name": "keepsOthers",
+          "expected": {
+            "except": "rent"
+          }
+        }
+      ],
+      "reference": {
+        "good": {
+          "src": "# Household\nREM Mon AT 19:00 MSG Take out the bins\nREM 3 MSG Rent due\n",
+          "calendar": {
+            "format": "remind",
+            "layout": "month",
+            "anchor": "2027-03",
+            "weekStart": 1
+          }
+        },
+        "bad": {
+          "src": "# Household\nREM Mon AT 19:00 MSG Take out the bins\nREM 1 MSG Rent due\nREM 3 MSG Rent due\n",
+          "calendar": {
+            "format": "remind",
+            "layout": "month",
+            "anchor": "2027-03",
+            "weekStart": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "calendartxt-picture",
+      "kind": "change",
+      "base": {
+        "src": "2027-03-01 w09 Mon  9 Team standup\n2027-03-02 w09 Tue\n2027-03-03 w09 Wed  18:30-20 Choir practice\n",
+        "calendar": {
+          "format": "calendartxt",
+          "layout": "month",
+          "anchor": "2027-03",
+          "weekStart": 1
+        }
+      },
+      "request": "Mark Tuesday 2 March with the picture https://example.org/cake.png (a birthday cake).",
+      "checks": [
+        {
+          "type": "site",
+          "name": "parses"
+        },
+        {
+          "type": "site",
+          "name": "sameFormat"
+        },
+        {
+          "type": "site",
+          "name": "marked",
+          "expected": {
+            "day": "2027-03-02"
+          }
+        },
+        {
+          "type": "site",
+          "name": "keepsOthers"
+        },
+        {
+          "type": "contains",
+          "text": "https://example.org/cake.png"
+        }
+      ],
+      "reference": {
+        "good": {
+          "src": "2027-03-01 w09 Mon  9 Team standup\n2027-03-02 w09 Tue  ![Birthday cake](https://example.org/cake.png)\n2027-03-03 w09 Wed  18:30-20 Choir practice\n",
+          "calendar": {
+            "format": "calendartxt",
+            "layout": "month",
+            "anchor": "2027-03",
+            "weekStart": 1
+          }
+        },
+        "bad": {
+          "src": "2027-03-01 w09 Mon  9 Team standup\n2027-03-02 w09 Tue\n2027-03-03 w09 Wed  18:30-20 Choir practice ![Birthday cake](https://example.org/cake.png)\n",
+          "calendar": {
+            "format": "calendartxt",
+            "layout": "month",
+            "anchor": "2027-03",
+            "weekStart": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "ical-cancel-one",
+      "kind": "change",
+      "base": {
+        "src": "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//calendars//suite//EN\nBEGIN:VEVENT\nUID:standup@example.invalid\nDTSTAMP:20270101T000000Z\nDTSTART:20270303T090000\nDURATION:PT15M\nRRULE:FREQ=WEEKLY;COUNT=4\nSUMMARY:Standup\nEND:VEVENT\nEND:VCALENDAR\n",
+        "calendar": {
+          "format": "ical",
+          "layout": "month",
+          "anchor": "2027-03",
+          "weekStart": 1
+        }
+      },
+      "request": "Cancel the standup on 10 March 2027 only.",
+      "checks": [
+        {
+          "type": "site",
+          "name": "parses"
+        },
+        {
+          "type": "site",
+          "name": "sameFormat"
+        },
+        {
+          "type": "site",
+          "name": "occurs",
+          "expected": {
+            "day": "2027-03-10",
+            "title": "standup",
+            "absent": true
+          }
+        },
+        {
+          "type": "site",
+          "name": "count",
+          "expected": {
+            "title": "standup",
+            "count": 3
+          }
+        },
+        {
+          "type": "contains",
+          "text": "RRULE:FREQ=WEEKLY;COUNT=4"
+        }
+      ],
+      "reference": {
+        "good": {
+          "src": "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//calendars//suite//EN\nBEGIN:VEVENT\nUID:standup@example.invalid\nDTSTAMP:20270101T000000Z\nDTSTART:20270303T090000\nDURATION:PT15M\nRRULE:FREQ=WEEKLY;COUNT=4\nEXDATE:20270310T090000\nSUMMARY:Standup\nEND:VEVENT\nEND:VCALENDAR\n",
+          "calendar": {
+            "format": "ical",
+            "layout": "month",
+            "anchor": "2027-03",
+            "weekStart": 1
+          }
+        },
+        "bad": {
+          "src": "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//calendars//suite//EN\nBEGIN:VEVENT\nUID:standup@example.invalid\nDTSTAMP:20270101T000000Z\nDTSTART:20270303T090000\nDURATION:PT15M\nRRULE:FREQ=WEEKLY;COUNT=3\nSUMMARY:Standup\nEND:VEVENT\nEND:VCALENDAR\n",
+          "calendar": {
+            "format": "ical",
+            "layout": "month",
+            "anchor": "2027-03",
+            "weekStart": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "settings-agenda",
+      "kind": "change",
+      "base": {
+        "src": "---\ntitle: March\n---\n2027-03-02 7pm: Choir #home\n2027-03-12/2027-03-14: Cabin weekend\n",
+        "calendar": {
+          "format": "markwhen",
+          "layout": "month",
+          "anchor": "2027-03",
+          "weekStart": 1
+        }
+      },
+      "request": "Show this calendar as an agenda.",
+      "checks": [
+        {
+          "type": "fieldEquals",
+          "path": "/calendar/layout",
+          "value": "agenda"
+        },
+        {
+          "type": "unchangedFields",
+          "fields": [
+            "/src",
+            "/calendar/anchor",
+            "/calendar/format"
+          ]
+        }
+      ],
+      "reference": {
+        "good": {
+          "src": "---\ntitle: March\n---\n2027-03-02 7pm: Choir #home\n2027-03-12/2027-03-14: Cabin weekend\n",
+          "calendar": {
+            "format": "markwhen",
+            "layout": "agenda",
+            "anchor": "2027-03",
+            "weekStart": 1
+          }
+        },
+        "bad": {
+          "src": "---\ntitle: March\n---\n2027-03-02 7pm: Choir #home\n2027-03-12/2027-03-14: Cabin weekend\n",
+          "calendar": {
+            "format": "markwhen",
+            "layout": "agenda",
+            "anchor": null,
+            "weekStart": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "choose-household-sample",
+      "kind": "decision",
+      "question": {
+        "type": "choice",
+        "instructions": "Which sample best matches this request?",
+        "criteria": {
+          "remind-household": "Household reminders in Remind: bin day, rent and book club reminders; birthdays with a picture.",
+          "ical-team": "A team across time zones: team standups across time zones; meetings with moved or cancelled instances.",
+          "markwhen-project": "A garden year in Markwhen: plan a project or a season on a timeline."
+        }
+      },
+      "state": "I want weekly reminders for bin day and when the rent is due.",
+      "expected": [
+        "remind-household"
+      ]
+    }
+  ]
+}

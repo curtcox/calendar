@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self'; img-src 'self' https: blob: data:; connect-src 'self' blob: https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#2f4f8f">
+<meta name="calendars-build" content="calendars-fragment-kit-v0.8.1">
+<meta name="description" content="Write a calendar in Markwhen, Remind, Calendar.txt or iCalendar. The whole calendar travels in its link.">
+<title>Calendars — text calendars that travel</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/fragment-kit-v0.8.1/src/ui/kit.css">
+<link rel="stylesheet" href="vendor/fragment-kit-v0.8.1/src/ai/ui/ai.css">
+<link rel="stylesheet" href="vendor/ace@1.45.2/css/ace.css">
+<link rel="stylesheet" href="vendor/ace@1.45.2/css/theme/textmate.css">
+<link rel="stylesheet" href="vendor/ace@1.45.2/css/theme/tomorrow_night.css">
+<link rel="stylesheet" href="src/style.css">
+<script src="vendor/ace@1.45.2/ace.js" defer></script>
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<main>
+  <div id="workspace" class="fk-workspace">
+    <section id="editor-panel" class="cal-panel" aria-label="Calendar source">
+      <div class="panel-heading"><h2>Source</h2>
+        <label for="format">Format <select id="format">
+          <option value="auto">Auto</option><option value="markwhen">Markwhen</option><option value="remind">Remind</option>
+          <option value="calendartxt">Calendar.txt</option><option value="ical">iCalendar</option>
+        </select></label>
+      </div>
+      <div id="source" class="cal-source"></div>
+    </section>
+    <section id="preview-panel" class="cal-panel" aria-label="Rendered calendar">
+      <div class="panel-heading"><h2 class="cal-sr">Calendar</h2>
+        <div class="cal-nav" role="group" aria-label="Month">
+          <button type="button" id="cal-prev" aria-label="Previous month">‹</button>
+          <button type="button" id="cal-today">Today</button>
+          <button type="button" id="cal-next" aria-label="Next month">›</button>
+          <span id="cal-title" class="cal-heading" aria-live="polite"></span>
+        </div>
+        <label for="layout">Layout <select id="layout">
+          <option value="month">Month</option><option value="agenda">Agenda</option><option value="year">Year</option>
+          <option value="week">Week</option><option value="timeline">Timeline</option>
+        </select></label>
+      </div>
+      <article id="calendar-view" class="calendar-view" aria-live="polite"></article>
+    </section>
+  </div>
+  <p id="app-status" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>

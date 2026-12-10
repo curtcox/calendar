@@ -1,0 +1,27 @@
+# Message bodies, specials, tags, variables and conditionals.
+SET who "Sam"
+SET n 3
+REM 2 Mar MSG Call [who] about [n * 2] things
+REM 3 Mar MSG %"Calendar text%" and the rest
+REM 4 Mar MSG Percent %% and %b and line%_two
+REM 5 Mar 2027 MSG On %w, %m %d%s %y (%t/%r)
+REM 8 Mar AT 14:05 MSG Meeting %2 or %3
+REM 9 Mar AT 9:30 DURATION 1:30 MSG Workshop
+REM 10 Mar AT 7:00pm MSG Evening
+REM 11 Mar AT 19:00 DURATION 25:00 MSG Overnight trip
+REM 12 Mar SPECIAL COLOR 255 0 0 Red reminder
+REM 13 Mar SPECIAL IMAGE https://example.com/picture.png
+REM 15 Mar TAG work TAG urgent MSG Tagged
+REM 16 Mar INFO "Location: Room 2" MSG With info
+IF n > 2
+REM 18 Mar MSG Inside a true IF
+ELSE
+REM 18 Mar MSG Inside the ELSE
+ENDIF
+IF 0
+REM 19 Mar MSG Never
+ENDIF
+REM 22 Mar SPECIAL SHADE 200 200 255
+REM 23 Mar \
+  MSG Continued line
+REM 26 Mar ONCE PRIORITY 9000 MSG Flags are ignored

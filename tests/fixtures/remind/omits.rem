@@ -1,0 +1,18 @@
+# Global and local omits with SKIP, BEFORE, AFTER and back.
+OMIT 17 Mar
+OMIT 2027-03-24
+OMIT 29 Mar 2027 THROUGH 31 Mar 2027
+REM 17 SKIP MSG Skipped on the 17th
+REM 17 BEFORE MSG Moved before the 17th
+REM 17 AFTER MSG Moved after the 17th
+REM Sat Sun OMIT Sat Sun AFTER MSG Weekend chores on Monday
+REM 1 Apr -3 MSG Three working days before April
+REM 1 Apr --3 MSG Three days before April
+PUSH-OMIT-CONTEXT
+OMIT Sat Sun
+REM 13 Mar AFTER MSG After the weekend
+REM 14 Mar BEFORE MSG Before the weekend
+POP-OMIT-CONTEXT
+REM 6 Mar AFTER MSG Not moved after POP
+REM 25 Mar OMIT Thu SKIP MSG Thursday skipped
+REM 24 Mar AFTER MSG Past omits

@@ -1,0 +1,737 @@
+{
+ "remind": "06.03.09",
+ "window": [
+  "2027-03-01",
+  "2027-04-12"
+ ],
+ "entries": [
+  {
+   "date": "2027-03-01",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-01",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Pay rent"
+  },
+  {
+   "date": "2027-03-01",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "1140",
+   "body": "Take out the recycling"
+  },
+  {
+   "date": "2027-03-02",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-02",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Gym"
+  },
+  {
+   "date": "2027-03-03",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-03",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Wednesdays in March 2027"
+  },
+  {
+   "date": "2027-03-04",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-04",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "First Thursday"
+  },
+  {
+   "date": "2027-03-04",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Gym"
+  },
+  {
+   "date": "2027-03-05",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-06",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-07",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-08",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-08",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "1140",
+   "body": "Take out the recycling"
+  },
+  {
+   "date": "2027-03-09",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-09",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Gym"
+  },
+  {
+   "date": "2027-03-10",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-10",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Wednesdays in March 2027"
+  },
+  {
+   "date": "2027-03-11",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-11",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Gym"
+  },
+  {
+   "date": "2027-03-12",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-13",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-14",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-15",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-15",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Ides of March"
+  },
+  {
+   "date": "2027-03-15",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "1140",
+   "body": "Take out the recycling"
+  },
+  {
+   "date": "2027-03-16",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-16",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Gym"
+  },
+  {
+   "date": "2027-03-17",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-17",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Three days before the 20th"
+  },
+  {
+   "date": "2027-03-17",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Wednesdays in March 2027"
+  },
+  {
+   "date": "2027-03-18",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-18",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Gym"
+  },
+  {
+   "date": "2027-03-19",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-19",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "First Friday on or after the 13th"
+  },
+  {
+   "date": "2027-03-20",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-20",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "First day of spring"
+  },
+  {
+   "date": "2027-03-21",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-22",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-22",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "1140",
+   "body": "Take out the recycling"
+  },
+  {
+   "date": "2027-03-23",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-23",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Gym"
+  },
+  {
+   "date": "2027-03-24",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-24",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "810",
+   "body": "ISO date and time"
+  },
+  {
+   "date": "2027-03-24",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Wednesdays in March 2027"
+  },
+  {
+   "date": "2027-03-25",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-25",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Delta is only a warning"
+  },
+  {
+   "date": "2027-03-25",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Gym"
+  },
+  {
+   "date": "2027-03-26",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-27",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-28",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-29",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-29",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Last Monday of the month"
+  },
+  {
+   "date": "2027-03-29",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "1140",
+   "body": "Take out the recycling"
+  },
+  {
+   "date": "2027-03-30",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-30",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Gym"
+  },
+  {
+   "date": "2027-03-31",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-03-31",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Last day of March"
+  },
+  {
+   "date": "2027-03-31",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Only in long months"
+  },
+  {
+   "date": "2027-03-31",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Wednesdays in March 2027"
+  },
+  {
+   "date": "2027-04-01",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-04-01",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every day in April"
+  },
+  {
+   "date": "2027-04-01",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "First Thursday"
+  },
+  {
+   "date": "2027-04-01",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Gym"
+  },
+  {
+   "date": "2027-04-01",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Pay rent"
+  },
+  {
+   "date": "2027-04-02",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-04-02",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every day in April"
+  },
+  {
+   "date": "2027-04-02",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "ISO date"
+  },
+  {
+   "date": "2027-04-03",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-04-03",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every day in April"
+  },
+  {
+   "date": "2027-04-03",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "First Saturday in April"
+  },
+  {
+   "date": "2027-04-04",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-04-04",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every day in April"
+  },
+  {
+   "date": "2027-04-05",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-04-05",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every day in April"
+  },
+  {
+   "date": "2027-04-05",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "1140",
+   "body": "Take out the recycling"
+  },
+  {
+   "date": "2027-04-06",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-04-06",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every day in April"
+  },
+  {
+   "date": "2027-04-06",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Gym"
+  },
+  {
+   "date": "2027-04-07",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-04-07",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every day in April"
+  },
+  {
+   "date": "2027-04-08",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-04-08",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every day in April"
+  },
+  {
+   "date": "2027-04-08",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Gym"
+  },
+  {
+   "date": "2027-04-09",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-04-09",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every day in April"
+  },
+  {
+   "date": "2027-04-10",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-04-10",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every day in April"
+  },
+  {
+   "date": "2027-04-11",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "A message on every day"
+  },
+  {
+   "date": "2027-04-11",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every day in April"
+  }
+ ]
+}

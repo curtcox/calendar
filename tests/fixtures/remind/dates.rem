@@ -1,0 +1,19 @@
+# Date specifications, the way remind(1) reads them.
+REM Mon AT 19:00 MSG Take out the recycling
+REM Tue Thu MSG Gym
+REM 1 MSG Pay rent
+REM 31 MSG Only in long months
+REM 15 Mar MSG Ides of March
+REM Mar 20 2027 MSG First day of spring
+REM 2027-04-02 MSG ISO date
+REM Thu 1 MSG First Thursday
+REM Mon 1 --7 MSG Last Monday of the month
+REM Fri 13 MSG First Friday on or after the 13th
+REM Sat 1 Apr MSG First Saturday in April
+REM Apr MSG Every day in April
+REM Wed Mar 2027 MSG Wednesdays in March 2027
+REM 1 Apr --1 MSG Last day of March
+REM 20 Mar -3 MSG Three days before the 20th
+REM 25 Mar +5 MSG Delta is only a warning
+MSG A message on every day
+REM 2027-03-24@13:30 MSG ISO date and time

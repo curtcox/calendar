@@ -1,0 +1,68 @@
+{
+  "libraries": {
+    "ace-builds": {
+      "version": "1.45.2",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/ajaxorg/ace-builds",
+      "directory": "vendor/ace@1.45.2",
+      "files": {
+        "ace.js": "6430923a29a3d30f94eb321700a56ec12cb8060270831632087d166bbac7aca9",
+        "ext-searchbox.js": "427ec52caf01e02536f8429adeb2baee82cdd122f2c25cf01663959734019773",
+        "LICENSE": "850f545c5254e8c08204edb2a6d50bbb72727c38a82982c17a84bebf6064cdf8",
+        "css/ace.css": "2272e3f6e5efac0fed1e2d4815fe2c3223fd6cda22aab6cd397fe6881f49ec13",
+        "css/main-1.png": "b0bbaf193d4ad8501ad5cbedfe46baf723220c0050586e6aa32f1b63e1381041",
+        "css/main-2.png": "38eb4f90c90b001e6f9b9a4964a0505a94665e049882fc47f1681a5c86da2593",
+        "css/main-3.png": "2ac2faa1d2bf9705f09d04011148f86bca12c92f46a9e96a1353b53c5e5349e3",
+        "css/main-4.png": "e1042e35af12aa6719ebb1caebbdfd3870b28e7009b1e5356e4727e39e0a450b",
+        "css/main-5.svg": "6f77d7eda75a43203e44eb3ede0811bd00521169a0cb6aa7b4ce3a58454315bb",
+        "css/main-6.svg": "aa91ed1aa6b222e26e112ec27cd743998e9e799e5e302725a05ca0787bd6889d",
+        "css/main-7.svg": "5b7826039d9166410e14c66e209ea95391acaaebf58c66e32bd2dbf9d246efe6",
+        "css/main-8.svg": "28609535adc207661bad712be836c3d95961a4f15c7a13762aedccbaf9398a14",
+        "css/main-9.svg": "fd71dcf667d06601a4732e2148d5eeb903223caececa61e3686f123b417179ca",
+        "css/main-10.svg": "8aa7e401f5186e00fab6568e73bf60672d35a01662846cfba3a8c3bb7aad13f9",
+        "css/main-11.svg": "968022dd259f4d77d4700c07cd7fdbe491c76b467aae3c474811b33d01ba6cf7",
+        "css/main-12.svg": "9b0dbdbf0934bb6efdf2a2ce17ceea1834097c03c9dad76f639f3c6f15ef6166",
+        "css/main-13.png": "215f5ce60e8f1074586091f57304dd2b37421d92aaf4f8133a4eac46f2ccda53",
+        "css/main-14.png": "1bdb09eb2115acf75ad9f4eeb2a56af98d09abf00510afb71dc19c028f359137",
+        "css/main-15.png": "215f5ce60e8f1074586091f57304dd2b37421d92aaf4f8133a4eac46f2ccda53",
+        "css/main-16.png": "ec0ef427eec99ef164324d4cd297068bcfeda3601bcef50df3c3866b63a4dd16",
+        "css/main-17.png": "d0813bef17881631cd4fccc0a707d46e7c1233d4bb3ce8409f6185262fe1d449",
+        "css/main-18.png": "f490485bcea193badedb7aa9dcd14c453cf2404db9749f3e2bee9a2be8707eee",
+        "css/main-19.png": "bc584bdac605f389365de2a72006e42e960981c5ce943eebcc2df06828eef698",
+        "css/main-20.png": "f02a1991536045f3807bad97d5d53e0190efc21fe711229a41b94499a5f65ebb",
+        "css/main-21.png": "9c88b75996a7c0c49fe3f0b5d60829291f3ad0ad41d4a9a2e87a8cc6ae0c1998",
+        "css/main-22.png": "d87d7878e0904726611462752a7d8b1f58fbd244c5d50a29e2f1feb622aac8f2",
+        "css/main-23.png": "1a020e872a95cde139d1be39a9c9a4905fdf67e9bd7fa53e72d6e83218cdabf6",
+        "css/main-24.png": "5dcf845557b32e1af2c3a19623209bfef6f335f215d19f46f4d152544acc94d3",
+        "css/main-25.svg": "ba67e2434b2373c32f785527cd1517eeecc69c9c140a648a05cbab1c3d89cc3a",
+        "css/main-26.png": "676bc3ed63c2a4f0a64a891e5b82dc01d15ac587ce4c5e54bc660f3e1cfaaf2e",
+        "css/theme/textmate.css": "7448140ab6e9343d43441e9a39fe67b99b285ba305b7c725e7745969e2b1c94f",
+        "css/textmate-1.png": "1a020e872a95cde139d1be39a9c9a4905fdf67e9bd7fa53e72d6e83218cdabf6",
+        "css/textmate-2.png": "5dcf845557b32e1af2c3a19623209bfef6f335f215d19f46f4d152544acc94d3",
+        "css/theme/tomorrow_night.css": "ab36f5d86f8eeb4a82df14151e60057c7c9990c9d54df928decb69d092a948f5",
+        "css/tomorrow_night-1.png": "a69279bcce72286b42ab0f71b84fb94f58f0a933819f653042753e4cf115e7e4",
+        "css/tomorrow_night-2.png": "7302a6836a6f8913089eeca3d4b0ccb43179cfa1b475f9708987e339fd257ae8"
+      }
+    },
+    "ical.js": {
+      "version": "2.2.1",
+      "license": "MPL-2.0",
+      "source": "https://github.com/kewisch/ical.js",
+      "directory": "vendor/ical.js@2.2.1",
+      "files": {
+        "ical.min.js": "6643f20634241dc040e02c2f10e3c48cf9bcda4b3180f4321a3d05a3a83dfe52",
+        "LICENSE": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+      }
+    },
+    "@markwhen/parser": {
+      "version": "1.3.1",
+      "license": "MIT (bundle: MIT, ISC, BSD-3-Clause, BlueOak-1.0.0)",
+      "source": "https://github.com/markwhen/parser",
+      "directory": "vendor/markwhen-parser@1.3.1",
+      "files": {
+        "markwhen-parser.min.js": "5a352e73959cd59f61958070e3bd12792eed1d58e1f03481edcf3809322380fa",
+        "LICENSES": "3de95d53d4a2b72243c9c3a33dc068ce94ae6a741b1c25c16d02138bf30f8402"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+name: Test
+on:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  shared:
+    uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/test.yml@v4
+    with:
+      kit-path: vendor/fragment-kit-v0.8.1
+      base-url: http://127.0.0.1:4173/
+      server-command: node vendor/fragment-kit-v0.8.1/tools/serve.mjs --port 4173
+      browser-command: node scripts/test-contracts.mjs && CALENDARS_BASE_URL=http://127.0.0.1:4173/ npx playwright test
+      gallery-command: ''
+  kit:
+    uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/kit-check.yml@v2
+    with:
+      kit-path: vendor/fragment-kit-v0.8.1
+      without-browser-engine: true
+  references:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Check iCalendar fixtures against Python icalendar and recurring-ical-events
+        run: |
+          python -m pip install -r tests/fixtures/ical/requirements.txt
+          python scripts/ical-reference.py --check
+      - name: Build remind 06.03.09 from source
+        run: |
+          curl -fsSL -o remind.tar.gz https://dianne.skoll.ca/projects/remind/download/remind-06.03.09.tar.gz
+          echo "a26c028458fefe6bd3927d95d9673389847eb44ff9bc810e3f35dcc82b442433  remind.tar.gz" | sha256sum -c -
+          mkdir remind-src && tar -xzf remind.tar.gz -C remind-src --strip-components=1
+          (cd remind-src && ./configure --prefix="$HOME/.local" && make -j2 && make install)
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Check Remind fixtures against remind 06.03.09
+        run: node scripts/remind-reference.mjs --check

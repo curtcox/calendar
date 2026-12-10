@@ -1,0 +1,161 @@
+{
+ "remind": "06.03.09",
+ "window": [
+  "2027-03-01",
+  "2027-04-12"
+ ],
+ "entries": [
+  {
+   "date": "2027-03-01",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every two weeks"
+  },
+  {
+   "date": "2027-03-02",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Started in February"
+  },
+  {
+   "date": "2027-03-05",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Weekly until the 26th"
+  },
+  {
+   "date": "2027-03-10",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Conference"
+  },
+  {
+   "date": "2027-03-11",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Conference"
+  },
+  {
+   "date": "2027-03-12",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Conference"
+  },
+  {
+   "date": "2027-03-12",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Started in February"
+  },
+  {
+   "date": "2027-03-12",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Weekly until the 26th"
+  },
+  {
+   "date": "2027-03-15",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every two weeks"
+  },
+  {
+   "date": "2027-03-15",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Mondays for a while"
+  },
+  {
+   "date": "2027-03-19",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Weekly until the 26th"
+  },
+  {
+   "date": "2027-03-22",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Mondays for a while"
+  },
+  {
+   "date": "2027-03-22",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Started in February"
+  },
+  {
+   "date": "2027-03-26",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Weekly until the 26th"
+  },
+  {
+   "date": "2027-03-29",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Every two weeks"
+  },
+  {
+   "date": "2027-03-29",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Mondays for a while"
+  },
+  {
+   "date": "2027-04-01",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Started in February"
+  },
+  {
+   "date": "2027-04-05",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Mondays for a while"
+  },
+  {
+   "date": "2027-04-11",
+   "special": "*",
+   "tags": "*",
+   "duration": "*",
+   "time": "*",
+   "body": "Started in February"
+  }
+ ]
+}
