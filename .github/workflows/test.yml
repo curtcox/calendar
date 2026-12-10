@@ -13,8 +13,9 @@ jobs:
       server-command: node vendor/fragment-kit-v0.8.1/tools/serve.mjs --port 4173
       browser-command: node scripts/test-contracts.mjs && CALENDARS_BASE_URL=http://127.0.0.1:4173/ npx playwright test
       gallery-command: ''
+  # kit-check @v2 predates without-browser-engine; @v3 (same file through @v6) accepts it.
   kit:
-    uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/kit-check.yml@v2
+    uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/kit-check.yml@v3
     with:
       kit-path: vendor/fragment-kit-v0.8.1
       without-browser-engine: true
