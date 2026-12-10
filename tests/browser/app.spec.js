@@ -110,7 +110,9 @@ test('every gallery example opens in the editor', async ({ page }) => {
 test('loading the app makes no AI or HashBin request', async ({ page }) => {
   const external = [];
   page.on('request', request => { if (request.resourceType() === 'image') return; // example image marks are expected
-    const url = new URL(request.url()); if (!['127.0.0.1', 'localhost'].includes(url.hostname) && url.protocol.startsWith('http')) external.push(url.href); });
+    // Anything but the app's own origin (local server or the deployed site) counts.
+    const url = new URL(request.url()), own = new URL(test.info().project.use.baseURL ?? 'http://127.0.0.1:4173/').origin;
+    if (url.origin !== own && url.protocol.startsWith('http')) external.push(url.href); });
   await ready(page, './?example=ical-meetup');
   await expect(page.locator('#calendar-view')).toHaveAttribute('data-format', 'ical');
   expect(external).toEqual([]);
