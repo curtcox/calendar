@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "node vendor/fragment-kit-v0.8.1/tools/serve.mjs --port 4173",
     "test": "node --test tests/unit/*.test.js",
-    "check": "node vendor/fragment-kit-v0.8.1/tools/check.mjs --config app-config.json --without-browser-engine && node vendor/fragment-kit-v0.8.1/tools/vendor-sync.mjs --check --without-browser-engine --target . && node vendor/fragment-kit-v0.8.1/tools/offline-assets.mjs --config offline.config.json --check && node vendor/fragment-kit-v0.8.1/tools/render-gallery.mjs --config gallery.config.mjs --check && node scripts/check-file-sizes.mjs && node scripts/app-config.mjs --check && node scripts/vendor-libraries.mjs --check && node scripts/ai-suite.mjs --check",
+    "check": "node vendor/fragment-kit-v0.8.1/tools/check.mjs --config app-config.json --without-browser-engine && node vendor/fragment-kit-v0.8.1/tools/vendor-sync.mjs --check --without-browser-engine --target . && node vendor/fragment-kit-v0.8.1/tools/offline-assets.mjs --config offline.config.json --check && node vendor/fragment-kit-v0.8.1/tools/render-gallery.mjs --config gallery.config.mjs --check && node scripts/check-file-sizes.mjs && node scripts/app-config.mjs --check && node scripts/vendor-libraries.mjs --check && node scripts/ai-suite.mjs --check && tasklines check --strict TASKS.md",
     "offline": "node vendor/fragment-kit-v0.8.1/tools/offline-assets.mjs --config offline.config.json",
     "gallery": "TZ=America/Chicago node vendor/fragment-kit-v0.8.1/tools/render-gallery.mjs --config gallery.config.mjs",
     "test:browser": "playwright test",
@@ -25,6 +25,7 @@
     "@playwright/test": "1.65.1",
     "ace-builds": "1.45.2",
     "esbuild": "0.28.2",
-    "ical.js": "2.2.1"
+    "ical.js": "2.2.1",
+    "todo": "github:curtcox/todo#v0.1.0"
   }
 }

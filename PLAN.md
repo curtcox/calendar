@@ -6,7 +6,8 @@ formats. The source, format, and view live in the URL; HashBin gives CID links.
 It is built on [Fragment Kit](https://github.com/curtcox/Tools-for-pages-with-state-in-URL-fragments)
 and follows its 256t principles (PRINCIPLES.md there).
 
-Status: **agreed draft**. Decisions taken are recorded in §8.
+Status: **agreed draft**. Decisions taken are recorded in §9; progress is tracked in
+[TASKS.md](TASKS.md).
 
 ## 1. Goals
 
@@ -170,51 +171,52 @@ occurrences.
 
 ## 7. Phases
 
-Each phase ends green on `npm run check`, `npm test`, contracts and
+Whether each phase is done is tracked in [TASKS.md](TASKS.md), one task per
+phase (`^scaffold` … `^remind-wasm`). Each phase ends green on `npm run check`, `npm test`, contracts and
 Chromium/Firefox/WebKit browser tests, and is committed in small steps.
 
-1. **Scaffold.** *(done.)* `package.json` (Node 22.12+), vendor Fragment Kit v0.8.1 with
+1. **Scaffold.** `package.json` (Node 22.12+), vendor Fragment Kit v0.8.1 with
    `vendor-sync`, config + DocumentType, shell with Share/QR/Download, split /
    source-only / preview-only views, mobile tabs, drafts, library, HashBin panel,
    offline service worker, feedback, file-size check, CI using the kit's
    reusable `test.yml@v4` and `pages.yml@v2`. Plain-text placeholder renderer.
-2. **IR + renderers.** *(done.)* Month and agenda views, worker with deadline,
+2. **IR + renderers.** Month and agenda views, worker with deadline,
    click-to-source, image marks, month navigation. Rendering builds DOM only
    through `src/render/dom.js` (text nodes, allowlisted attributes, re-checked
    URLs) instead of sanitizing HTML. Year/week/timeline fall back to Month with a
    note until their phases. Unit tests on hand-built IR.
-3. **Calendar.txt.** *(done.)* Parser, diagnostics, examples, guide. First end-to-end format.
+3. **Calendar.txt.** Parser, diagnostics, examples, guide. First end-to-end format.
    Goal lines (week/month/year/decade/century) became a `goals` list in the IR.
-4. **iCalendar.** *(done.)* Vendored ical.js 2.2.1, expansion within the window
+4. **iCalendar.** Vendored ical.js 2.2.1, expansion within the window
    (parsers now receive it), IANA/Windows/VTIMEZONE zones shown in the viewer's
    zone, RFC 7986 `IMAGE`/`COLOR`/`NAME`, VTODO. Five fixtures match Python
    `icalendar` + `recurring-ical-events`, rechecked in CI.
-5. **Markwhen.** *(done.)* Official parser 1.3.1 bundled with the pinned esbuild
+5. **Markwhen.** Official parser 1.3.1 bundled with the pinned esbuild
    (hash-checked), loaded only for Markwhen documents (all parsers now load
    lazily). Timeline layout (year axis, sections, repeated bars). Tag colors in
    Markwhen's palette, markdown and `image:` marks, links, locations, header and
    event time zones, repeats kept in wall-clock time, unreadable dates reported.
    Checked against the official parser's own placement of every documented form.
-6. **Remind.** *(done.)* JS subset interpreter (date specs, back/delta/repeat,
+6. **Remind.** JS subset interpreter (date specs, back/delta/repeat,
    OMIT with SKIP/BEFORE/AFTER and contexts, FROM/UNTIL/THROUGH, AT/DURATION,
    bodies with calendar-mode % substitutions, SPECIAL COLOR/IMAGE, TAG/INFO,
    SET/[expr]/IF with a safe expression subset). INCLUDE/RUN refused. Four
    fixtures match real `remind -s` 06.03.09, built from checksummed source in CI.
-7. **Gallery + docs.** *(done.)* 18 examples (4–5 per format: basic, typical,
+7. **Gallery + docs.** 18 examples (4–5 per format: basic, typical,
    edge, problems, images), covers by the kit's gallery tool, four format guides,
    [format comparison](docs/formats/README.md), [URL format](docs/url-format.md).
    `tests/unit/gallery.test.js` keeps every format's range and clean rendering.
-8. **Conversion + exports.** *(done.)* Serializers in `src/convert/` work from
+8. **Conversion + exports.** Serializers in `src/convert/` work from
    parsed occurrences over a stated period (shown month or year), grouping
    evenly spaced repeats back into rules. Convert dialog with loss report and an
    undoable replace, `.ics` export from any format, standalone HTML of the
    rendered view, print stylesheet. Every example round-trips through every
    format; exported `.ics` is checked with Python `icalendar`.
-9. **ACE modes.** *(done.)* Ace 1.45.2 vendored (hash-pinned, strict-CSP mode with
+9. **ACE modes.** Ace 1.45.2 vendored (hash-pinned, strict-CSP mode with
    linked stylesheets, light and dark themes), modes for all four formats in
    `src/editor/modes.js`, diagnostics as gutter annotations, click-to-source
    selects in Ace, a plain textarea if Ace cannot load.
-10. **Optional AI.** *(done.)* Ask panel with a per-format syntax guide in the
+10. **Optional AI.** Ask panel with a per-format syntax guide in the
     DocumentType (`src/ai-type.js`), calendar settings as proposal settings, a
     calendar preview of proposals that never loads their pictures, refusal of
     proposals in another language, gallery suggestions from use cases, and
