@@ -43,5 +43,6 @@ WebKit browser tests, and is committed in small steps.
 ## Later
 
 - [ ] Embed calendars in other fleet apps through 256t ^embedding
-- [ ] Toggle rendering to the document's time zone ^zone-toggle needs:decide who:curt
+- [ ] Toggle rendering to the document's time zone ^zone-toggle needs:js
   Calendars render in the viewer's zone, a default chosen to revisit if needed (PLAN.md §9).
+  Owner 2026-12-16 (asked in session): build it. The viewer's zone stays the default, and the choice is kept in the shared link
