@@ -31,14 +31,47 @@ WebKit browser tests, and is committed in small steps.
   See docs/ai.md.
 - [ ] Year and week layouts, polish, accessibility pass, deployment and live checks ^phase-11
   Year and week still fall back to Month with a note. "Polish" is not itemized: add parts for it as they are found.
-  - [ ] Year layout ^year-layout
-  - [ ] Week layout ^week-layout
+  - [ ] Year layout ^year-layout after:layout-table
+  - [ ] Week layout ^week-layout after:layout-table
   - [ ] Accessibility pass ^a11y
     No automated accessibility check (axe) runs in the browser tests yet.
   - [x] Deploy to https://curtcox.github.io/calendar/ ^deploy
     Deploy workflow green since fde4b86 (2026-12-10); the site answers 200.
   - [ ] Live checks on the deployed site ^live-checks after:year-layout,week-layout,a11y
 - [ ] Remind WASM engine, an optional "exact" mode ^remind-wasm after:remind
+
+## Architecture
+
+From the 2026-12-20 review: facts kept in more than one place, and boundaries kept only by convention.
+
+- [ ] Keep each format and layout fact in one place ^one-place
+  Parts are the fixes; the review's evidence is in their notes.
+  - [ ] One descriptor per format ^format-descriptors
+    src/formats/<id>/index.js exports id, label, extensions, MIME type, comment prefix, detection rule and priority, AI guide, Ace rules, lazy load and serialize; registry assembles them. Removes id checks at app.js:29,70, convert-dialog.js:56, editor/modes.js:100, ai-type.js:31.
+    Keep descriptors light so parsers and libraries still load lazily. Generate the #format options instead of index.html:27-29.
+  - [ ] One table for layouts ^layout-table
+    Replace LAYOUTS (document.js), RENDERED_LAYOUTS (pipeline.js), LAYOUT_NAMES (render/view.js), index.html options and the AI prompt list with one table: id, label, date window, nav step, renderer, shows goals.
+    Removes the timeline branches in buildModel, renderView and app.js moveMonth. Do before year and week layouts.
+  - [ ] Proposal previews hide pictures through a render option ^preview-pictures
+    The AI preview strips images from the model inside app.js; make it a renderView option owned by src/render/.
+  - [ ] One helper for a parse's combined diagnostics ^diagnostics-helper
+    [...calendar.diagnostics, ...expanded.diagnostics] is rebuilt in pipeline.js, convert/index.js and ai-type.js.
+  - [ ] Split app.js by concern ^split-app after:format-descriptors,layout-table
+    Separate navigation and load state (one cancel function for the repeated loadRevision/cancelLoad/cancel sequence), shell actions, and the AI preview.
+  - [ ] Tests that the format and layout tables agree ^table-tests after:format-descriptors,layout-table
+    Every format has a parser, serializer, mode, guide and examples; every layout has a label and renderer; index.html and the AI prompt list the same ids.
+- [ ] Tools that would have flagged these problems ^arch-tooling
+  Each tool runs in npm run check, so CI and the deploy workflow refuse a build that fails it.
+  - [ ] Survey and choose checking tools ^tool-survey
+    Candidates: ESLint (max-len, max-statements-per-line, complexity, max-lines, no-restricted-syntax for format-id literals), jscpd (duplication), dependency-cruiser or eslint-plugin-boundaries (imports), knip (unused exports), tsc --checkJs with JSDoc for descriptor shapes, Prettier.
+    Write up findings and current violations per tool; the owner approves new devDependencies.
+  - [ ] Lint and format checks in npm run check ^lint after:tool-survey
+  - [ ] Import-boundary rules in npm run check ^import-boundaries after:tool-survey
+    render/ and model/ never import format modules; DOM code never imported by pipeline or workers; no format-id literal outside src/formats/.
+  - [ ] Duplication detection in npm run check ^dup-check after:tool-survey
+  - [ ] Type-check JSDoc shapes of descriptors and models ^typecheck after:tool-survey,format-descriptors
+  - [ ] Release checklist runs the new checks ^release-gate after:lint,import-boundaries,dup-check,typecheck
+    Confirm CI and the Pages deploy workflow run them and that README.md and AGENTS.md list them.
 
 ## Later
 
