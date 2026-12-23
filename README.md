@@ -4,7 +4,7 @@ Calendars that can be annotated and shared. A buildless, single-page editor for
 text calendars in **Markwhen**, **Remind**, **Calendar.txt** and **iCalendar**.
 The whole calendar travels in its link; HashBin gives short content-addressed
 links. Built on [Fragment Kit](https://github.com/curtcox/Tools-for-pages-with-state-in-URL-fragments)
-v0.12.0. See [PLAN.md](PLAN.md) for scope and phases, and [TASKS.md](TASKS.md) for what
+v0.12.1. See [PLAN.md](PLAN.md) for scope and phases, and [TASKS.md](TASKS.md) for what
 is done and left.
 
 Status: **phase 10 (optional AI)**. The editor, views, sharing, QR,

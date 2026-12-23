@@ -1,4 +1,4 @@
-import { createDialog, element, download, showFailure } from '../vendor/fragment-kit-v0.12.0/src/index.js';
+import { createDialog, element, download, showFailure } from '../vendor/fragment-kit-v0.12.1/src/index.js';
 import { FORMATS, formatLabel } from './formats/registry.js';
 import { dayFromParts, parseMonth, formatDay } from './model/dates.js';
 // "Convert to…": re-encodes the current document in another format, shows what

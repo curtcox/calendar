@@ -8,17 +8,17 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "dev": "node vendor/fragment-kit-v0.12.0/tools/serve.mjs --port 4173",
+    "dev": "node vendor/fragment-kit-v0.12.1/tools/serve.mjs --port 4173",
     "test": "node --test tests/unit/*.test.js",
-    "check": "node vendor/fragment-kit-v0.12.0/tools/check.mjs --config app-config.json --without-browser-engine && node vendor/fragment-kit-v0.12.0/tools/vendor-sync.mjs --check --without-browser-engine --target . && node vendor/fragment-kit-v0.12.0/tools/offline-assets.mjs --config offline.config.json --check && node vendor/fragment-kit-v0.12.0/tools/render-gallery.mjs --config gallery.config.mjs --check && node scripts/check-file-sizes.mjs && node scripts/app-config.mjs --check && node scripts/vendor-libraries.mjs --check && node scripts/ai-suite.mjs --check && tasklines check --strict TASKS.md",
-    "offline": "node vendor/fragment-kit-v0.12.0/tools/offline-assets.mjs --config offline.config.json",
-    "gallery": "TZ=America/Chicago node vendor/fragment-kit-v0.12.0/tools/render-gallery.mjs --config gallery.config.mjs",
+    "check": "node vendor/fragment-kit-v0.12.1/tools/check.mjs --config app-config.json --without-browser-engine && node vendor/fragment-kit-v0.12.1/tools/vendor-sync.mjs --check --without-browser-engine --target . && node vendor/fragment-kit-v0.12.1/tools/offline-assets.mjs --config offline.config.json --check && node vendor/fragment-kit-v0.12.1/tools/render-gallery.mjs --config gallery.config.mjs --check && node scripts/check-file-sizes.mjs && node scripts/app-config.mjs --check && node scripts/vendor-libraries.mjs --check && node scripts/ai-suite.mjs --check && tasklines check --strict TASKS.md",
+    "offline": "node vendor/fragment-kit-v0.12.1/tools/offline-assets.mjs --config offline.config.json",
+    "gallery": "TZ=America/Chicago node vendor/fragment-kit-v0.12.1/tools/render-gallery.mjs --config gallery.config.mjs",
     "test:browser": "playwright test",
     "test:contracts": "node scripts/test-contracts.mjs",
     "stage": "node scripts/stage.mjs",
     "vendor": "node scripts/vendor-libraries.mjs",
     "ai:suite": "node scripts/ai-suite.mjs",
-    "ai:eval": "TZ=America/Chicago node vendor/fragment-kit-v0.12.0/tools/ai-eval.mjs --adapter scripts/ai-adapter.mjs --suite ai-suite.json --models openai:gpt-4.1-mini-2025-04-14 --output .ai-local/report.json --mock"
+    "ai:eval": "TZ=America/Chicago node vendor/fragment-kit-v0.12.1/tools/ai-eval.mjs --adapter scripts/ai-adapter.mjs --suite ai-suite.json --models openai:gpt-4.1-mini-2025-04-14 --output .ai-local/report.json --mock"
   },
   "devDependencies": {
     "@markwhen/parser": "1.3.1",

@@ -2,7 +2,7 @@
 import { getSource, setSource } from '../tests/browser/editor.js';
 export default {
   ready: 'body[data-ready="true"]', editor: '#source', status: '#app-status', draftKey: 'calendars:document',
-  kitURL: './vendor/fragment-kit-v0.12.0/src/index.js', example: 'markwhen-project', tabs: ['Source', 'Calendar', 'Ask'], cachePrefix: 'calendars-',
+  kitURL: './vendor/fragment-kit-v0.12.1/src/index.js', example: 'markwhen-project', tabs: ['Source', 'Calendar', 'Ask'], cachePrefix: 'calendars-',
   offlineAsset: 'src/app.js',
   configureHashBin: async (context, clientId) => {
     await context.route('**/src/app-config.js', async route => {

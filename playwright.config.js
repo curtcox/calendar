@@ -9,5 +9,5 @@ const baseURL = process.env.CALENDARS_BASE_URL ?? 'http://127.0.0.1:4173/';
 export default defineConfig({
   testDir: './tests/browser', fullyParallel: true, retries: process.env.CI ? 1 : 0, reporter: [['list']], projects,
   use: { baseURL, serviceWorkers: 'block', trace: 'retain-on-failure' },
-  webServer: process.env.CALENDARS_BASE_URL ? undefined : { command: 'node vendor/fragment-kit-v0.12.0/tools/serve.mjs --port 4173', url: baseURL, reuseExistingServer: !process.env.CI },
+  webServer: process.env.CALENDARS_BASE_URL ? undefined : { command: 'node vendor/fragment-kit-v0.12.1/tools/serve.mjs --port 4173', url: baseURL, reuseExistingServer: !process.env.CI },
 });

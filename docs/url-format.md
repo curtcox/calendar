@@ -2,7 +2,7 @@
 
 A Calendars link carries the whole calendar: nothing is stored on a server
 unless you choose **Save** to HashBin. Links are made by Fragment Kit's URL
-state (`vendor/fragment-kit-v0.12.0`, see its `docs/contracts.md`).
+state (`vendor/fragment-kit-v0.12.1`, see its `docs/contracts.md`).
 
 ## Shape
 

@@ -1,9 +1,9 @@
 # Calendars
 
-Buildless static ES-module app on Fragment Kit v0.12.0 (pinned in
-`vendor/fragment-kit-v0.12.0`, verified against the published release, vendored
+Buildless static ES-module app on Fragment Kit v0.12.1 (pinned in
+`vendor/fragment-kit-v0.12.1`, verified against the published release, vendored
 `--without-browser-engine`). Read PLAN.md for scope and phases, TASKS.md for what is done and left, README.md for commands.
-Follow the kit's PRINCIPLES.md (256t ecosystem) and `vendor/fragment-kit-v0.12.0/docs/contracts.md`.
+Follow the kit's PRINCIPLES.md (256t ecosystem) and `vendor/fragment-kit-v0.12.1/docs/contracts.md`.
 
 - `src/app.js` wires the kit shell, URL state, views, sharing, HashBin, library, AI.
 - `src/document.js` is the DocumentType schema: `{ src, calendar: { format, layout, anchor, weekStart } }`.
