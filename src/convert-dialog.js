@@ -1,4 +1,4 @@
-import { createDialog, element, download } from '../vendor/fragment-kit-v0.8.1/src/index.js';
+import { createDialog, element, download, showFailure } from '../vendor/fragment-kit-v0.12.0/src/index.js';
 import { FORMATS, formatLabel } from './formats/registry.js';
 import { dayFromParts, parseMonth, formatDay } from './model/dates.js';
 // "Convert to…": re-encodes the current document in another format, shows what
@@ -46,7 +46,7 @@ export function createConvertDialog({ worker, getSnapshot, getAnchor, getFormat,
       for (const loss of converted.losses) losses.append(element('li', loss));
       preview.value = converted.src;
       replace.disabled = save.disabled = false;
-    } catch (error) { if (error?.name !== 'AbortError') note.textContent = `Conversion failed: ${error?.message ?? error}`; }
+    } catch (error) { if (error?.name !== 'AbortError') showFailure(note, error, { doing: 'Converting' }); }
   }
   target.addEventListener('change', refresh); scope.addEventListener('change', refresh);
   replace.addEventListener('click', () => { if (!result) return; const converted = result; ui.dialog.close(); onConverted(converted); });

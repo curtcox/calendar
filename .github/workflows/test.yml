@@ -8,16 +8,16 @@ jobs:
   shared:
     uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/test.yml@v4
     with:
-      kit-path: vendor/fragment-kit-v0.8.1
+      kit-path: vendor/fragment-kit-v0.12.0
       base-url: http://127.0.0.1:4173/
-      server-command: node vendor/fragment-kit-v0.8.1/tools/serve.mjs --port 4173
+      server-command: node vendor/fragment-kit-v0.12.0/tools/serve.mjs --port 4173
       browser-command: node scripts/test-contracts.mjs && CALENDARS_BASE_URL=http://127.0.0.1:4173/ npx playwright test
       gallery-command: ''
   # kit-check @v2 predates without-browser-engine; @v3 (same file through @v6) accepts it.
   kit:
     uses: curtcox/Tools-for-pages-with-state-in-URL-fragments/.github/workflows/kit-check.yml@v3
     with:
-      kit-path: vendor/fragment-kit-v0.8.1
+      kit-path: vendor/fragment-kit-v0.12.0
       without-browser-engine: true
   references:
     runs-on: ubuntu-24.04

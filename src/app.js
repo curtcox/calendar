@@ -1,7 +1,7 @@
 import { createShell, mountMobileTabs, createStorage, LocalDrafts, RenderScheduler, HashBinStore,
   HashBinPanel, createShareDialog, createQrDialog, OfflineClient, download, element,
-  openLibrary, createLibraryPanel, createDiagnosticsCollector, createFeedbackPanel } from '../vendor/fragment-kit-v0.8.1/src/index.js';
-import { createAi, createAskPanel, createAiSettings, createSampleChooser, handleAiCallback, createFeedbackAssistant } from '../vendor/fragment-kit-v0.8.1/src/ai/index.js';
+  openLibrary, createLibraryPanel, createDiagnosticsCollector, createFeedbackPanel, showFailure, recordStep } from '../vendor/fragment-kit-v0.12.0/src/index.js';
+import { createAi, createAskPanel, createAiSettings, createSampleChooser, handleAiCallback, createFeedbackAssistant } from '../vendor/fragment-kit-v0.12.0/src/ai/index.js';
 import { config, type, urlState, VIEWS } from './config.js';
 import { examples } from './examples.js';
 import { FORMATS, resolveFormat } from './formats/registry.js';
@@ -30,14 +30,14 @@ function sourceFile(doc) {
 }
 function toggleFullscreen() {
   if (document.fullscreenElement) void document.exitFullscreen();
-  else void workspace.requestFullscreen?.().catch(error => { status.textContent = error.message; });
+  else void workspace.requestFullscreen?.().catch(error => { showFailure(status, error, { doing: 'Opening full screen' }); });
 }
 const shell = createShell({ config, actions: [
   ...(config.ai ? [{ label: 'Ask', id: 'ask-open', onClick: () => { tabs.select(2); ask.open(); } }] : []),
   { label: 'Share', id: 'share-open', onClick: () => share.open() },
   { label: 'QR code', id: 'qr-open', onClick: () => qr.open(savedQR?.fingerprint === fingerprint() ? savedQR.href : urlState.build(snapshot()).href) },
   { label: 'Full screen', id: 'fullscreen-toggle', extra: true, onClick: toggleFullscreen },
-  { label: 'Download source', id: 'download-source', extra: true, onClick: () => { const doc = snapshot(), file = sourceFile(doc); download(new Blob([doc.src], { type: file.type }), file.name); } },
+  { label: 'Download source', id: 'download-source', extra: true, onClick: () => { const doc = snapshot(), file = sourceFile(doc); recordStep('downloaded', { as: 'source' }); download(new Blob([doc.src], { type: file.type }), file.name); } },
   { label: 'Download document', id: 'download-document', extra: true, onClick: () => download(new Blob([urlState.documents.serialize(snapshot())], { type: 'application/json' }), 'calendar.json') },
   { label: 'Convert to…', id: 'convert-open', extra: true, onClick: () => converter.open() },
   { label: 'Download .ics', id: 'download-ics', extra: true, onClick: () => void downloadIcs() },
@@ -53,7 +53,11 @@ const scheduler = new RenderScheduler({ delay: 120,
   onResult: model => { source.setFormat(model.format); source.setDiagnostics(model.diagnostics); const result = renderView(model, view); shownAnchor = model.anchor; calendarTitle.textContent = result.title; showStep(result.step); },
   onStatus: (state, detail) => {
     view.setAttribute('aria-busy', String(state === 'waiting' || state === 'rendering'));
-    if (state === 'error') { view.replaceChildren(Object.assign(document.createElement('p'), { className: 'cal-error', textContent: detail?.message ?? String(detail) })); view.dataset.layout = ''; }
+    if (state === 'error') {
+      const problem = element('p', '', { className: 'cal-error' });
+      view.replaceChildren(problem); view.dataset.layout = '';
+      showFailure(problem, detail instanceof Error ? detail : new Error(String(detail)), { doing: 'Drawing the calendar' });
+    }
   } });
 const shownMonth = () => shownAnchor ?? formatMonth(monthOfDay(todayDay()));
 const converter = createConvertDialog({ worker: calendarWorker, getSnapshot: snapshot, getAnchor: shownMonth,
@@ -62,22 +66,27 @@ const converter = createConvertDialog({ worker: calendarWorker, getSnapshot: sna
     // Auto detection keeps the format right if the replacement is undone.
     format.value = resolveFormat('auto', result.src) === result.to ? 'auto' : result.to;
     source.replace(result.src);
+    recordStep('converted', { from: result.from, to: result.to });
     status.textContent = `Converted to ${FORMATS.find(item => item.id === result.to).label}${result.losses.length ? ` (${result.losses.length} kind${result.losses.length > 1 ? 's' : ''} of detail not carried over)` : ''}. Undo restores the previous text.`;
   } });
 // iCalendar sources download as written; other formats are converted over the shown year.
 async function downloadIcs() {
   const doc = snapshot();
+  recordStep('downloaded', { as: 'ics' });
   if (resolveFormat(doc.calendar.format, doc.src) === 'ical') { download(new Blob([doc.src], { type: 'text/calendar' }), 'calendar.ics'); return; }
   try {
     const result = await calendarWorker.convert(doc, 'ical', { ...periodOf(shownMonth(), 'year'), zone: zone(), stamp: stamp() });
     download(new Blob([result.src], { type: 'text/calendar' }), 'calendar.ics');
     status.textContent = result.losses.length ? `Downloaded calendar.ics. Not carried over: ${result.losses.join('; ')}.` : 'Downloaded calendar.ics.';
-  } catch (error) { status.textContent = `The .ics export failed: ${error?.message ?? error}`; }
+  } catch (error) { showFailure(status, error, { doing: 'Downloading .ics' }); }
 }
 async function downloadHtml() {
   const title = calendarTitle.textContent || 'Calendar';
-  const html = await standaloneHtml({ view, title, styleURL: new URL('./style.css', import.meta.url) });
-  download(new Blob([html], { type: 'text/html' }), 'calendar.html');
+  recordStep('downloaded', { as: 'html' });
+  try {
+    const html = await standaloneHtml({ view, title, styleURL: new URL('./style.css', import.meta.url) });
+    download(new Blob([html], { type: 'text/html' }), 'calendar.html');
+  } catch (error) { showFailure(status, error, { doing: 'Downloading HTML' }); }
 }
 let loadRevision = 0, lastNavigationEvent = location.href;
 function apply(doc, cid) {
@@ -100,7 +109,7 @@ const hashbin = new HashBinPanel({ store, urlState, getSnapshot: snapshot, getFi
     history.replaceState(null, '', href); savedQR = { fingerprint: savedFingerprint, href }; qr.setLink(href);
     if (pendingQrSave) { pendingQrSave = false; hashbin.dialog.close(); qr.open(href); }
   } });
-const library = await openLibrary({ config, type }).catch(error => { status.textContent = error.message; return null; });
+const library = await openLibrary({ config, type }).catch(error => { showFailure(status, error, { doing: 'Opening the library' }); return null; });
 const reopen = doc => { ++loadRevision; hashbin.cancelLoad(); urlState.cancel(); apply(doc); history.replaceState(null, '', urlState.build(doc, { view: currentView() }).href); };
 if (library) libraryPanel = createLibraryPanel({ library, store, urlState, getSnapshot: snapshot, getFingerprint: fingerprint, shell, drafts, onLoad: reopen });
 const share = createShareDialog({ urlState, getSnapshot: snapshot, onSave: () => hashbin.openSave() });
@@ -113,12 +122,12 @@ function changed() {
   ask?.refreshSnapshot();
   lastNavigationEvent = null;
   ++loadRevision; hashbin.cancelLoad(); libraryPanel?.changed();
-  try { current = snapshot(); } catch (error) { status.textContent = error.message; return; }
+  try { current = snapshot(); } catch (error) { showFailure(status, error, { doing: 'Reading the calendar' }); return; }
   status.textContent = '';
   scheduler.schedule(current); urlState.write(current, { view: currentView() });
   const saved = drafts.attempt(current, true); shell.draftStatus.textContent = saved ? 'Draft saved on this device' : 'Draft could not be saved';
 }
-format.addEventListener('change', changed); layout.addEventListener('change', changed);
+for (const chosen of [format, layout]) chosen.addEventListener('change', () => { recordStep('changed the view', { format: format.value, layout: layout.value }); changed(); });
 
 // Month navigation edits the document's anchor; Today clears it so the calendar follows the date.
 // Previous/next move a month, or a year in Timeline.
@@ -192,6 +201,7 @@ async function navigate(href = location.href) {
     } else doc = intent.doc ?? examples[0].document;
     if (revision !== loadRevision) return;
     apply(doc, intent.kind === 'cid' ? intent.cid : null);
+    recordStep('opened a calendar', { from: intent.kind, format: resolveFormat(format.value, source.value), layout: layout.value });
     if (intent.view) showView(intent.view);
     if (intent.kind === 'cid') void libraryPanel?.opened(doc, { kind: 'cid', source: intent.cid });
     else if (intent.doc) void libraryPanel?.opened(doc, { kind: 'link' });
@@ -203,7 +213,7 @@ async function navigate(href = location.href) {
       here.search = incoming.search; here.hash = incoming.hash;
       history.replaceState(null, '', here.href);
     }
-  } catch (error) { if (revision === loadRevision) status.textContent = error.message; }
+  } catch (error) { if (revision === loadRevision) showFailure(status, error, { doing: 'Opening the link' }); }
 }
 
 const ai = await createAi({ config, type, storage: createStorage({ prefix: config.storagePrefix }) });
@@ -247,7 +257,7 @@ feedback = createFeedbackPanel({
   shell, autoOpenReport: false, onOpenDocument: reopen,
 });
 const repair = element('button', 'Repair offline copy', { type: 'button', id: 'offline-repair' });
-repair.onclick = () => offline.repair().catch(error => { status.textContent = error.message; });
+repair.onclick = () => offline.repair().catch(error => { showFailure(status, error, { doing: 'Repairing the offline copy' }); });
 const update = element('button', 'Update and reload', { type: 'button', id: 'offline-update' }); update.hidden = true;
 update.onclick = () => { drafts.attempt(snapshot()); navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); offline.activateUpdate(); };
 shell.drawer.body.append(repair, update);
@@ -264,6 +274,6 @@ window.addEventListener('hashchange', navigateFromEvent);
 window.addEventListener('popstate', navigateFromEvent);
 if (!aiCallback && !aiCallbackError) await navigate();
 viewsReady = true; recordView(tabs.getView() === 'split' ? -1 : tabs.getView());
-if (aiCallbackError) status.textContent = aiCallbackError.message;
+if (aiCallbackError) showFailure(status, aiCallbackError, { doing: 'Connecting an AI account' });
 document.body.dataset.ready = 'true';
-void offline.init().catch(error => { shell.offlineStatus.textContent = error.message; });
+void offline.init().catch(error => { showFailure(shell.offlineStatus, error, { doing: 'Setting up the offline copy' }); });

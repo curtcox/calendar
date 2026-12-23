@@ -1,4 +1,4 @@
-import { createConfig, createUrlState } from '../vendor/fragment-kit-v0.8.1/src/index.js';
+import { createConfig, createUrlState } from '../vendor/fragment-kit-v0.12.0/src/index.js';
 import { normalize, isDefault } from './document.js';
 import { app } from './app-config.js';
 import { AI } from './ai-type.js';

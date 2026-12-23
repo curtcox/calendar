@@ -19,4 +19,4 @@ jobs:
     with:
       stage-command: node scripts/stage.mjs
       path: _site
-      verify-marker: calendars-fragment-kit-v0.8.1
+      verify-marker: calendars-fragment-kit-v0.12.0

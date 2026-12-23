@@ -50,7 +50,7 @@ src/render/dom.js   the only DOM builder: text nodes, allowlisted attributes
 src/workers/        parse/expand off the main thread, with deadline + abort
 examples/<format>/{basic,typical,edge,error,images}.<ext>  + catalog.json
 docs/formats/<format>.md, docs/url-format.md, docs/images.md
-vendor/fragment-kit-v0.8.1/   pinned with tools/vendor-sync.mjs
+vendor/fragment-kit-v0.12.0/   pinned with tools/vendor-sync.mjs
 vendor/<parsers>/             pinned, licensed, integrity-listed
 tests/  (node unit, conformance, Playwright contracts + app specs)
 ```
@@ -175,7 +175,7 @@ Whether each phase is done is tracked in [TASKS.md](TASKS.md), one task per
 phase (`^scaffold` … `^remind-wasm`). Each phase ends green on `npm run check`, `npm test`, contracts and
 Chromium/Firefox/WebKit browser tests, and is committed in small steps.
 
-1. **Scaffold.** `package.json` (Node 22.12+), vendor Fragment Kit v0.8.1 with
+1. **Scaffold.** `package.json` (Node 22.12+), vendor Fragment Kit v0.12.0 with
    `vendor-sync`, config + DocumentType, shell with Share/QR/Download, split /
    source-only / preview-only views, mobile tabs, drafts, library, HashBin panel,
    offline service worker, feedback, file-size check, CI using the kit's

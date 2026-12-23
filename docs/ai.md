@@ -45,5 +45,5 @@ that every good reference passes and every bad one fails.
 manual step with your own keys and a budget:
 
 ```bash
-TZ=America/Chicago node vendor/fragment-kit-v0.8.1/tools/ai-eval.mjs --adapter scripts/ai-adapter.mjs --suite ai-suite.json --models openai:gpt-4.1-mini-2025-04-14 --output .ai-local/report.json --live --budget 1
+TZ=America/Chicago node vendor/fragment-kit-v0.12.0/tools/ai-eval.mjs --adapter scripts/ai-adapter.mjs --suite ai-suite.json --models openai:gpt-4.1-mini-2025-04-14 --output .ai-local/report.json --live --budget 1
 ```
