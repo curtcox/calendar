@@ -1,6 +1,6 @@
 # Calendars: work
 
-The work list for this repository, in [Tasklines](https://github.com/curtcox/todo/blob/v0.1.0/docs/formats/tasklines.md):
+The work list for this repository, in [Tasklines](https://github.com/curtcox/todo/blob/v0.2.0/docs/formats/tasklines.md):
 the only record of what is done, in progress and left. Scope and design are in
 [PLAN.md](PLAN.md); each phase below is described in its §7. Agents: see "Work tracking"
 in [AGENTS.md](AGENTS.md).

@@ -26,6 +26,6 @@
     "ace-builds": "1.45.2",
     "esbuild": "0.28.2",
     "ical.js": "2.2.1",
-    "todo": "github:curtcox/todo#v0.1.0"
+    "todo": "github:curtcox/todo#v0.2.0"
   }
 }

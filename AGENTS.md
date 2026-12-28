@@ -54,7 +54,7 @@ Regenerate `npm run offline` and `npm run gallery` when their inputs change.
 ## Work tracking
 
 Work is tracked in [TASKS.md](TASKS.md), a
-[Tasklines](https://github.com/curtcox/todo/blob/v0.1.0/docs/formats/tasklines.md) list:
+[Tasklines](https://github.com/curtcox/todo/blob/v0.2.0/docs/formats/tasklines.md) list:
 the only record of what is done, in progress and left. Run the command line as
 `npx tasklines` (below as `tl`). Use it instead of editing the list by hand when it can make
 the change: its edits are read back and refused if anything else would change.
@@ -72,7 +72,7 @@ the change: its edits are read back and refused if anything else would change.
    waits on something. Don't start it unless asked.
 
 - When the owner answers a decision task in a session, tick it and quote the answer. "Not now"
-  is an answer too: give the task a `start:` date, or `after:` what it waits for.
+  is an answer too: `tl defer REF --until DATE`, or `--after NAME` for what it waits for.
 - `[/]` means someone is working on it now. When work stops, release it and say what is left.
 - Put notes in single quotes, or the shell replaces `$` and backquotes.
 - Never tick a task assigned to someone else, or tagged `#external`; add a note instead.
