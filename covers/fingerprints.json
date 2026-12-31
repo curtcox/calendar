@@ -1,18 +1,19 @@
 {
   "dependencies": {
-    "src/app.js": "3e7f10b675e20f0b6a6c32e352b181ab69a4ba5c8cd7fe849921abf09de7de35",
+    "src/app.js": "be3a23e1d41cc14668fc1a358cda839ccbc5533b051a269249a78c2decc8928b",
     "src/style.css": "cc147a0987f76e2d154361bf2428a2faf9ff4aebd182418da6b30594e78696b1",
     "src/config.js": "66ca86f8d7e1ee2163bf7c4021178e57c7ca1ee8aa2357402a00703081df3470",
     "src/examples.js": "59ef4378e8bbbb6027e9a3898188050bb8e08814917a1607b145ce0ca46e838c",
-    "src/document.js": "630c93b36b69375c433e73db8434b385d5739c94008da2437e41401eee5aacfa",
+    "src/document.js": "93cd332449977ee355acbf94b27cf7592f08a78ec66ff42250ef32d04f30e04e",
+    "src/layouts.js": "76cc4642bc6606ab2f185de17bbd7deeecc2ba8c3f80d5d7134bb8a5de2ca7e7",
     "src/formats/registry.js": "40a222e063773b1ac789a281bb8c5d96e405c50b72fdf0d1e8db0453d5077f31",
-    "src/render/view.js": "22aa3ff20e679f0dac31e645956bc20d1e791c48d06fc18c5f4871e57f7ae486",
+    "src/render/view.js": "c77b38a51d95d0018c80116905b583bd7c8db837a33c795a631f9b1efc7f4542",
     "src/render/month.js": "0afd67a2e1cb068a8aca5f0b541579fea512401985496d123f755d4e6eace4c2",
     "src/render/agenda.js": "4ca7e887155f883dcd6f1e0a3605bc0fcddacb7efb83d66743e6dd36b7503ed1",
     "src/render/timeline.js": "9ba995c7b4a77792376b5c70d5c1a92d1fe04f45a7b898aec64d6b69a6ba07bd",
     "src/render/shared.js": "093fba5d9bc452f357f36d20001c086a458fd3c9acc3e48c69cd8da65344ef45",
     "src/render/dom.js": "db61a2d616b5c26f5b0b7053e819c011465717b4308cde786307e2c6b32f82ab",
-    "src/pipeline.js": "31aa51f3e63b964b86081905b32b7a9b19fb3fe0d76ce6d82fa3d5b466f0ca98",
+    "src/pipeline.js": "f150bef0603a0140ec3f3cebe6bfea085b9aa31096d4547e98ad4c230f3f0fe8",
     "src/model/calendar.js": "cf1219d78b152c76e45fb8e61586604c8e9092eefdb68cc996e7d4e4409bcd63",
     "src/model/expand.js": "00bb40a2e278d4d413dc90d1a28b61ccf86db38bf7f71b0ba6dd5e3d6d5fb4a0",
     "src/model/dates.js": "68fa3e7d0ac949a361a2a0d7614d2ec2d836f2e90a1464116c610b3d355ee25d",
@@ -24,79 +25,79 @@
     "src/formats/remind/parse.js": "bdbc4454f64dd222eb04900d52230c0134a29d9c886707deec8d53b8a5990b5e",
     "src/formats/remind/expr.js": "416759482aa3dfbc2a38301b10d4291697d3a53a9c0f1c6a838038081b452e99"
   },
-  "renderer": "dc9c9d5419dbacfcda80cb183a71deaeefe0892e299b94efd0b988eac8c3c707",
+  "renderer": "addce6298975d65aec904f1129b4b944c34dd7393fd391c5b640ea5a0f2ecdcf",
   "examples": {
     "markwhen-basic": {
       "document": "45870e9ecd5fd1e9a89ea21d9f6ec1d515f1a0df5cad28b02581ecd9466b4d8c",
-      "cover": "db87cdc04f93be18b8f347cb7deebec90fa754e7818c0e90198bbe05f45ea2b5"
+      "cover": "9dc7f65ded0a875090821f1e3ec44f8e2d743bc81c1f961d995a197ce4586aea"
     },
     "markwhen-edge": {
       "document": "d1f303f78921d551759ade44bdd0fc9b0cb37f3dc0b8b98b6a1a28a843d518e8",
-      "cover": "37633ee77aa2feaa5c574210bab27ed125551b953168d203aa0a696b43314f31"
+      "cover": "45f38786327721df826064d5674855fd7d47857e12c8b0129f671b37309aede2"
     },
     "markwhen-project": {
       "document": "f85b1e8ae9be36d47c85053d3df800a21f621fd6947701c92fb3a14393e8337d",
-      "cover": "3fffa4d1fc141c2f14221c63ab6f46badbef313128a623d9cf0eb669cbe82087"
+      "cover": "139f7d9541352c56d8f22c876592c83f7369057583d8e9bf8288ced839f82aea"
     },
     "markwhen-month": {
       "document": "e02b57a89aa6ca754bd3b573df8c98ba6960383c2d56b7b60f29785503276305",
-      "cover": "405ff7396c3b6a30c4a92bd62801bceb2e2619ccb5e9445f82e91d598f00e72e"
+      "cover": "c2406a4df50667f4857b97d5d4f238c24627b9ab0d1e4a1fe489b4b110abc0fe"
     },
     "markwhen-problems": {
       "document": "020153fbe83fd1cace82fce9744da82b09ac5c77ee07885beb1cabcf8835b2a4",
-      "cover": "7c181129582eb139b45364c0a1657788111378917165a9c06f31bc2d2dd7c2b0"
+      "cover": "3d2ab1815e1fa999ad8a8c9248f7ea29fb41fc922b09f1f4fc0d7566b1aea18a"
     },
     "remind-basic": {
       "document": "5814f662b4b8a162844edd1f8795dc1f31eead47e1d5cb1a6b623bfa0e7ebeb6",
-      "cover": "6359f82511f8ad9f5376f2d109bea8295087a4139963c905b6c08a6d1c083a85"
+      "cover": "6fed4b6b2112fcf50851c0741b8423c153da92ba960af0f5e946f61742015b07"
     },
     "remind-holidays": {
       "document": "a4af1b41c95ee8c504fd11d544374452eed9e807f3b0855d8b9fef07fe147f3a",
-      "cover": "2b0fe80a0890280df7f42cffc637bb91e1cc32aa4aeee6e19c294446362f3115"
+      "cover": "504a189890e89956606d6f5b495039dae60f9956a327a6543d6fa18f478a6a66"
     },
     "remind-household": {
       "document": "a0e06290975ad3e87ff5eea4cd5a841294dce2d168d27b213cb6d475bc0d89b8",
-      "cover": "b28ec1a1387a2b60da0a8c1ad596dc1b39564d4fc06fa5ca567f661776e1f2eb"
+      "cover": "87aaa4fb46fba7a685caf0096404122c0b6f3ab9ddddb2f62954867bcf300351"
     },
     "remind-work": {
       "document": "ab804bf43289af7bacffba8eb23fb075f3ba2b1ede55bdcc313556514ee68902",
-      "cover": "8e1d2a25992d77e7317f842b633340e975a82a829b3691ff320db31c518eb3d9"
+      "cover": "374f66d208cb16f18ae16a1b276e495d6904391843322b66c1ba845b9988d7e3"
     },
     "remind-problems": {
       "document": "a9e0da1396169abfc5e9ccc4e483cfd9dc8dd32cd6a60e34941a2de7935bbe45",
-      "cover": "d78ad0bc70b968a7f6646705eff46dbc9758b680a25e5bddb9c638c667c1a00a"
+      "cover": "b527c42c6bc7021c314cd03065de67de5e0f1fd2c4a303bf7f32aeb007185832"
     },
     "calendartxt-week": {
       "document": "8483a9e6da6b4254e9f4a9bb897f940afe1fccd5b160939697e7ebd3c296c667",
-      "cover": "41e8ac64902855da9322b49cce80f3ec06f0c4b884255aee37f625e960725e46"
+      "cover": "81a27ac6da223ae577f2deac5325348818cef145f331093756e95e759c85a32a"
     },
     "calendartxt-month": {
       "document": "6d15f52b17fd5ec9ab7cf8aae71923f6b19b01961a87f799cee472d2e5f1b1f8",
-      "cover": "f0c7eecbeb9dd0494f033fbfe5ae999800de9bc3acc4075414d5f0ef1cec33de"
+      "cover": "01a7908e80bb8a48bf343d5af3ac2ea3d60c22bd72cac2fdcce1371b47a742d0"
     },
     "calendartxt-images": {
       "document": "7bf00af5bce89e5838fc02b1d981272ffc6b72f5dd788947d2490970e673ed08",
-      "cover": "6f1d6824fa661e0fde425002368c2540ae016434cc5836353ad95d3410ce3ec7"
+      "cover": "f390d43f52267874052404ad2ac1c8d9189e4dea3e17ce6e19804a2916f313a5"
     },
     "calendartxt-problems": {
       "document": "b24f1c1ab6c576aff9646e338e92626c2fc4929349b67d624c73a748eabb23f3",
-      "cover": "6e38f65a98b7f817a94970072b7ba993de55dcf4342fce148a429484abc808ce"
+      "cover": "9ca646f7261c50020f915e1704eba7a20e1b6fa3e96a04125b3689a37cf40cc3"
     },
     "ical-meetup": {
       "document": "8db8b1ee398a97e50f99c5af2ae313271c6e5ded14d600c35f0e0580b82d5b24",
-      "cover": "cc41469c409a6c00b49370b23bc50cf08750a6783ab780a1cb5153e7efb4bce0"
+      "cover": "125b194e8acd036a4fd16515d59991d19009feba089013568ca3229c37e49ead"
     },
     "ical-team": {
       "document": "8f8a31855d4bb4d0ad109aac9110170b1fb7a135e0c8c47bad3094a4b8f87d5d",
-      "cover": "1edda8382c8e590dfea7c30d886baa4f7bac6e818824d819815159dbd0e02997"
+      "cover": "db70a63a863816f3ec388711b49aeb12c3a11542c3e040876788eb5eae34cc61"
     },
     "ical-holidays": {
       "document": "abf307911f21f1179a0e4c5a7ffea4d332a97a276d4b327d98a57832989326f6",
-      "cover": "62b254fd2b20875b3001a3a9ad560648325576d8fed6162957a5e05b5b319b67"
+      "cover": "2c4054468d12567018aba45fd380127efe67829abacf2e880ad620eb242ef112"
     },
     "ical-problems": {
       "document": "147eeccc40dfc19e0261790a09e59c7c3045a4835ed048e065722db3ed7808b7",
-      "cover": "15c08bda265540dfb9d86a0e9d691a2a539115b50bc28f412a256c50a1fe133b"
+      "cover": "c2ced4e872e10127d941d455a710f680c884096a02f10602363251d694a8251d"
     }
   }
 }

@@ -1,5 +1,6 @@
 import { detect, resolveFormat } from './formats/registry.js';
 import { normalize } from './document.js';
+import { LAYOUT_IDS } from './layouts.js';
 import { parseCalendar } from './pipeline.js';
 import { dayFromParts, parseMonth, formatDay, MINUTES_PER_DAY } from './model/dates.js';
 // What the optional AI is told about calendar documents, how proposals are
@@ -8,7 +9,7 @@ import { dayFromParts, parseMonth, formatDay, MINUTES_PER_DAY } from './model/da
 
 export const DESCRIBE = `A calendar document. src is calendar text; calendar.format names its language ("auto" means detected). \
 Keep the document's language and its syntax; never switch formats unless asked. Preserve unrelated lines exactly. \
-calendar.layout is month|agenda|year|week|timeline; calendar.anchor is YYYY-MM or null; calendar.weekStart is 0 or 1. \
+calendar.layout is ${LAYOUT_IDS.join('|')}; calendar.anchor is YYYY-MM or null; calendar.weekStart is 0 or 1. \
 To change these, return "settings":{"calendar":{…}} with all four fields (format, layout, anchor, weekStart).
 Markwhen: optional "---" header (title:, timezone:, #tag: color). One event per line, "DATE: title #tag". \
 Dates: 2027-03-04, 2027-03-04 9am, 2027-03-04 09:30 / 2027-03-04 11:00, ranges 2027-03-04/2027-03-06. \

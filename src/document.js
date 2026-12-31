@@ -1,7 +1,7 @@
 import { FORMAT_IDS } from './formats/registry.js';
+import { LAYOUT_IDS } from './layouts.js';
 // The calendar document: text source plus app-owned presentation choices.
 // Envelope `format` is kit metadata, so the language choice lives in `calendar`.
-export const LAYOUTS = Object.freeze(['month', 'agenda', 'year', 'week', 'timeline']);
 export const DEFAULTS = Object.freeze({ format: 'auto', layout: 'month', anchor: null, weekStart: 1 });
 const ANCHOR = /^\d{4}-(?:0[1-9]|1[0-2])$/;
 
@@ -16,7 +16,7 @@ export function normalize(value) {
     calendar.format = input.format;
   }
   if (input.layout !== undefined) {
-    if (!LAYOUTS.includes(input.layout)) throw new Error(`Unknown calendar layout: ${String(input.layout)}.`);
+    if (!LAYOUT_IDS.includes(input.layout)) throw new Error(`Unknown calendar layout: ${String(input.layout)}.`);
     calendar.layout = input.layout;
   }
   if (input.anchor !== undefined && input.anchor !== null) {

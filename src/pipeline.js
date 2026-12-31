@@ -1,11 +1,11 @@
 import { resolveFormat, formatLabel } from './formats/registry.js';
+import { drawnLayout } from './layouts.js';
 import { loadParser } from './formats/parsers.js';
 import { normalizeCalendar } from './model/calendar.js';
 import { expandCalendar } from './model/expand.js';
-import { parseMonth, monthOfDay, formatMonth, monthGrid, firstOfMonth, addMonths, dayFromParts } from './model/dates.js';
+import { parseMonth, monthOfDay, formatMonth, monthGrid, firstOfMonth, addMonths } from './model/dates.js';
 // Source text → render model. DOM-free so it runs in the worker and in Node tests.
 // The model is plain data: it crosses postMessage and never contains markup.
-export const RENDERED_LAYOUTS = Object.freeze(['month', 'agenda', 'timeline']);
 
 // Parses a document for a window of days: the normalized calendar and its occurrences.
 // Conversion uses this too, with the period being converted as the window.
@@ -25,13 +25,11 @@ export async function buildModel(doc, { today }) {
   const month = parseMonth(doc.calendar.anchor) ?? monthOfDay(today);
   const weekStart = doc.calendar.weekStart;
   const grid = monthGrid(month, weekStart);
-  // Month and Agenda show the six-week grid around the anchor month; Timeline shows its whole year.
-  const timeline = doc.calendar.layout === 'timeline';
-  const fromDay = timeline ? dayFromParts(month.year, 1, 1) : grid[0][0], toDay = timeline ? dayFromParts(month.year + 1, 1, 1) : grid[5][6] + 1;
+  const drawn = drawnLayout(doc.calendar.layout), { fromDay, toDay } = drawn.window(month, grid);
   const { calendar, expanded } = await parseCalendar(doc, { format, fromDay, toDay });
   return {
     format, formatLabel: formatLabel(format), detected: doc.calendar.format === 'auto',
-    layout: doc.calendar.layout, renderedLayout: RENDERED_LAYOUTS.includes(doc.calendar.layout) ? doc.calendar.layout : 'month',
+    layout: doc.calendar.layout, renderedLayout: drawn.id,
     anchor: formatMonth(month), monthStart: firstOfMonth(month), monthEnd: firstOfMonth(addMonths(month, 1)),
     weekStart, grid, today, window: { fromDay, toDay },
     title: calendar.title, events: calendar.events,

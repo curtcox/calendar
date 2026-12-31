@@ -5,6 +5,7 @@ import { createAi, createAskPanel, createAiSettings, createSampleChooser, handle
 import { config, type, urlState, VIEWS } from './config.js';
 import { examples } from './examples.js';
 import { FORMATS, resolveFormat } from './formats/registry.js';
+import { LAYOUTS, STEP_MONTHS, drawnLayout } from './layouts.js';
 import { renderView } from './render/view.js';
 import { createCalendarWorker } from './worker-client.js';
 import { createEditor } from './editor/index.js';
@@ -17,6 +18,7 @@ try { aiCallback = handleAiCallback(); } catch (error) { aiCallbackError = error
 let ask, tabs, feedback;
 
 const source = createEditor(document.getElementById('source'), { onInput: () => changed() }), format = document.getElementById('format'), layout = document.getElementById('layout');
+layout.append(...LAYOUTS.map(({ id, label }) => new Option(label, id)));
 const view = document.getElementById('calendar-view'), status = document.getElementById('app-status');
 const workspace = document.getElementById('workspace');
 let current = type.normalize(examples[0].document);
@@ -130,16 +132,15 @@ function changed() {
 for (const chosen of [format, layout]) chosen.addEventListener('change', () => { recordStep('changed the view', { format: format.value, layout: layout.value }); changed(); });
 
 // Month navigation edits the document's anchor; Today clears it so the calendar follows the date.
-// Previous/next move a month, or a year in Timeline.
+// Previous/next move by the drawn layout's step.
 function showStep(unit) {
   document.getElementById('cal-prev').setAttribute('aria-label', `Previous ${unit}`);
   document.getElementById('cal-next').setAttribute('aria-label', `Next ${unit}`);
   document.querySelector('.cal-nav').setAttribute('aria-label', unit === 'year' ? 'Year' : 'Month');
 }
 function moveMonth(step) {
-  if (current.calendar.layout === 'timeline') step *= 12;
   const month = parseMonth(current.calendar.anchor ?? shownAnchor) ?? monthOfDay(todayDay());
-  current = { ...current, calendar: { ...current.calendar, anchor: step === 0 ? null : formatMonth(addMonths(month, step)) } };
+  current = { ...current, calendar: { ...current.calendar, anchor: step === 0 ? null : formatMonth(addMonths(month, step * STEP_MONTHS[drawnLayout(current.calendar.layout).step])) } };
   changed();
 }
 document.getElementById('cal-prev').addEventListener('click', () => moveMonth(-1));
