@@ -37,17 +37,17 @@ export const app = {
     },
     "models": [
       {
-        "ref": "openai:gpt-4.1-mini-2025-04-14",
-        "name": "GPT-4.1 mini",
+        "ref": "openai:gpt-6-luna",
+        "name": "GPT-6 Luna",
         "capabilities": [
           "generate",
           "decide"
         ],
         "destination": "OpenAI",
-        "pinned": true,
+        "pinned": false,
         "prices": {
-          "input": 0.4,
-          "output": 1.6
+          "input": 0.1,
+          "output": 0.5
         }
       }
     ]

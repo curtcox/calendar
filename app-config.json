@@ -18,7 +18,7 @@
     "routes": ["paste", "openrouter", "openai", "anthropic", "gemini", "local"],
     "budget": { "total": 0, "day": 0, "month": 0 },
     "models": [
-      { "ref": "openai:gpt-4.1-mini-2025-04-14", "name": "GPT-4.1 mini", "capabilities": ["generate", "decide"], "destination": "OpenAI", "pinned": true, "prices": { "input": 0.4, "output": 1.6 } }
+      { "ref": "openai:gpt-6-luna", "name": "GPT-6 Luna", "capabilities": ["generate", "decide"], "destination": "OpenAI", "pinned": false, "prices": { "input": 0.1, "output": 0.5 } }
     ]
   }
 }
