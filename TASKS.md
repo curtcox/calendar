@@ -50,9 +50,11 @@ From the 2026-12-20 review: facts kept in more than one place, and boundaries ke
   - [ ] One descriptor per format ^format-descriptors
     src/formats/<id>/index.js exports id, label, extensions, MIME type, comment prefix, detection rule and priority, AI guide, Ace rules, lazy load and serialize; registry assembles them. Removes id checks at app.js:29,70, convert-dialog.js:56, editor/modes.js:100, ai-type.js:31.
     Keep descriptors light so parsers and libraries still load lazily. Generate the #format options instead of index.html:27-29.
-  - [ ] One table for layouts ^layout-table
+  - [x] One table for layouts ^layout-table done:2026-12-31
     Replace LAYOUTS (document.js), RENDERED_LAYOUTS (pipeline.js), LAYOUT_NAMES (render/view.js), index.html options and the AI prompt list with one table: id, label, date window, nav step, renderer, shows goals.
     Removes the timeline branches in buildModel, renderView and app.js moveMonth. Do before year and week layouts.
+    Done: src/layouts.js is the one table: id, label, days parsed, navigation step, goals and renderer. The menu, schema, pipeline, view and AI prompt read it, and nothing changed on screen. For ^year-layout and ^week-layout: give their entry those fields and a renderer; a week needs a step of its own, since STEP_MONTHS and the heading know only month and year, and the anchor is a month. Checked with the unit tests, npm run check, and the browser and contract tests in Chromium, WebKit, Pixel 7 and iPhone 14 on this machine; Firefox in CI only.
+    commit 2fa43e7b5724779e3fee7bac376298bdf07585063fb51c741f8330924ff98ce1
   - [ ] Proposal previews hide pictures through a render option ^preview-pictures
     The AI preview strips images from the model inside app.js; make it a renderView option owned by src/render/.
   - [ ] One helper for a parse's combined diagnostics ^diagnostics-helper
